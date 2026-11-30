@@ -60,6 +60,9 @@ textarea:focus, select:focus { outline: 2px solid var(--navy-2); outline-offset:
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
 .btn { font-family: var(--sans); font-size: 13px; padding: 6px 14px; color: var(--ink); background: linear-gradient(#fdfdfd, #e3e6ea); border: 1px solid #949dab; border-radius: 3px; cursor: pointer; }
 .btn:hover { background: linear-gradient(#ffffff, #d9dde3); }
+.btn { transition: filter .15s ease, box-shadow .15s ease, transform .08s ease, opacity .2s ease; }
+.btn:hover:not(:disabled) { box-shadow: 0 1px 2px rgba(20,30,50,.15); }
+.btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .btn:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
 .btn.primary { color: #fff; background: linear-gradient(#34507f, #1d2f4f); border-color: #16243d; font-weight: bold; }
 .btn.primary:hover { background: linear-gradient(#3c5b8f, #22375c); }
@@ -79,7 +82,8 @@ textarea:focus, select:focus { outline: 2px solid var(--navy-2); outline-offset:
 .tools .group { display: flex; gap: 5px; align-items: center; }
 .tools .lbl-sm { font-family: var(--sans); font-size: 11px; font-weight: bold; color: var(--muted); margin-right: 2px; }
 .tools .tip { font-family: var(--sans); font-size: 11px; color: var(--muted); flex: 1 1 220px; min-width: 0; }
-.color { width: 24px; height: 24px; padding: 0; border: 1px solid #8f98a5; border-radius: 3px; cursor: pointer; }
+.color { width: 24px; height: 24px; padding: 0; border: 1px solid #8f98a5; border-radius: 3px; cursor: pointer; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color .15s ease, outline-offset .15s ease, transform .1s ease; }
+.color:hover { transform: translateY(-1px); }
 .color[data-tool="yellow"] { background: var(--hl-yellow); }
 .color[data-tool="green"] { background: var(--hl-green); }
 .color[data-tool="blue"] { background: var(--hl-blue); }
@@ -88,7 +92,8 @@ textarea:focus, select:focus { outline: 2px solid var(--navy-2); outline-offset:
 .color:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
 .btn.tool[aria-pressed="true"] { background: linear-gradient(#5a6577, #3b4453); color: #fff; border-color: #2c333f; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-mark.hl { background: var(--hl-yellow); color: inherit; padding: 0; border-radius: 1px; }
+mark.hl { background: var(--hl-yellow); color: inherit; padding: 0; border-radius: 1px; transition: background-color .2s ease, box-shadow .2s ease; animation: ink .25s ease; }
+@keyframes ink { from { background-color: transparent; } }
 mark.hl[data-c="green"] { background: var(--hl-green); }
 mark.hl[data-c="blue"] { background: var(--hl-blue); }
 mark.hl[data-c="pink"] { background: var(--hl-pink); }
@@ -102,21 +107,23 @@ mark.hl[data-c="pink"] { background: var(--hl-pink); }
 
 .choices { list-style: none; margin: 6px 0 16px; padding: 0; display: grid; gap: 4px; max-width: 66ch; }
 .choices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: start; }
-.hide-btn { font-family: var(--sans); font-size: 11px; color: var(--muted); background: none; border: 0; padding: 10px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.hide-btn { transition: color .15s ease; font-family: var(--sans); font-size: 11px; color: var(--muted); background: none; border: 0; padding: 10px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .hide-btn:hover { color: var(--ink); }
 .hide-btn:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
-.choices .hnote { display: none; font-family: var(--sans); font-size: 12px; font-style: italic; color: var(--muted); align-self: center; }
-.choices li.eliminated .ctext { display: none; }
-.choices li.eliminated .hnote { display: block; }
-.choices li.eliminated label { cursor: default; padding-block: 3px; }
+.choices .ctext { text-decoration-line: line-through; text-decoration-color: transparent; text-decoration-thickness: 1.5px; transition: opacity .3s ease, filter .3s ease, text-decoration-color .3s ease; }
+.choices li.eliminated .ctext { opacity: 0.45; filter: blur(0.5px); text-decoration-color: var(--ink); }
+.choices li.eliminated:hover .ctext { opacity: 0.7; filter: none; }
+.choices li.eliminated label { cursor: default; }
 .choices li.eliminated label:hover { background: none; }
-.choices li.eliminated .bubble { opacity: 0.35; text-decoration: line-through; }
+.choices li.eliminated .bubble { opacity: 0.35; }
 .choices.locked .hide-btn { display: none; }
 .choices label { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 7px 8px; border: 1px solid transparent; cursor: pointer; font-size: 16.5px; line-height: 1.5; }
+.choices label { transition: background-color .15s ease, border-color .2s ease; }
 .choices label:hover { background: var(--note-bg); }
 .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.bubble { width: 26px; height: 26px; border: 1.5px solid #333; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 13px; font-weight: bold; margin-top: 1px; background: #fff; }
+.bubble { transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .3s ease, transform .12s ease; width: 26px; height: 26px; border: 1.5px solid #333; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 13px; font-weight: bold; margin-top: 1px; background: #fff; }
 .choices input:checked + .bubble { background: var(--ink); color: #fff; border-color: var(--ink); }
+.choices label:active .bubble { transform: scale(.92); }
 .choices input:focus-visible + .bubble { outline: 2px solid var(--navy-2); outline-offset: 2px; }
 .choices.locked label { cursor: default; }
 .choices.locked label:hover { background: none; }
@@ -125,9 +132,9 @@ mark.hl[data-c="pink"] { background: var(--hl-pink); }
 .choices li.is-right input:checked + .bubble { background: var(--right); color: #fff; }
 .choices li.is-wrong label { background: var(--wrong-bg); border-color: #e3b9b9; }
 .choices li.is-wrong input:checked + .bubble { background: var(--wrong); border-color: var(--wrong); }
-.choices li.is-wrong .ctext { text-decoration: line-through; text-decoration-color: rgba(158,31,31,.55); }
+.choices li.is-wrong .ctext { text-decoration-color: rgba(158,31,31,.55); }
 
-.verdict { font-family: var(--sans); font-size: 13.5px; padding: 9px 12px; margin: 14px 0 0; border: 1px solid var(--rule); background: var(--note-bg); }
+.verdict { animation: rise .25s ease; font-family: var(--sans); font-size: 13.5px; padding: 9px 12px; margin: 14px 0 0; border: 1px solid var(--rule); background: var(--note-bg); }
 .verdict.ok { color: var(--right); background: var(--right-bg); border-color: #b5d3b2; }
 .verdict.no { color: var(--wrong); background: var(--wrong-bg); border-color: #e3b9b9; }
 .verdict b { font-size: 14.5px; }
@@ -136,6 +143,11 @@ mark.hl[data-c="pink"] { background: var(--hl-pink); }
 /* Session log */
 .tally { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
 .tally b { color: var(--ink); }
+.bytype { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin: -4px 0 12px; line-height: 1.7; }
+.bytype span { white-space: nowrap; }
+.bytype .weak { color: var(--wrong); }
+.field-row { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.kbd { font-family: var(--sans); font-size: 10.5px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: #fff; color: var(--ink); }
 .tablebox { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 12px; font-variant-numeric: tabular-nums; }
 th { text-align: left; background: #eef1f5; border-bottom: 1px solid var(--rule); padding: 6px 8px; font-weight: bold; white-space: nowrap; }
@@ -154,7 +166,11 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   .stem { font-size: 16px; }
   .choices label { font-size: 15.5px; grid-template-columns: 28px 1fr; gap: 8px; }
 }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+#drill:not([hidden]) { animation: rise .3s ease; }
+textarea, select { transition: border-color .15s ease, outline-color .15s ease; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 
 <header class="masthead">
@@ -167,27 +183,47 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
 <main class="wrap">
   <section class="panel" id="entry">
     <h2>Enter a question</h2>
-    <p class="help">Paste the stimulus and the question stem in the first box and the five answer choices in the second. Select the credited answer below so your pick can be graded. Then bubble your answer against the clock and drill misses until they stick.</p>
+    <p class="help">Paste the stimulus and the question stem in the first box and the five answer choices in the second. Answer choices can be lettered (A)–(E) or just one per line. Select the credited answer so your pick can be graded, then bubble your answer against the clock and drill misses until they stick.</p>
 
     <div class="field">
       <label for="q">Stimulus and question stem</label>
       <textarea id="q" rows="9" spellcheck="false"></textarea>
     </div>
     <div class="field">
-      <label for="ch">Answer choices <small>(one per line, starting with (A), (B), and so on)</small></label>
+      <label for="ch">Answer choices <small>(one per line)</small></label>
       <textarea id="ch" rows="7" spellcheck="false"></textarea>
     </div>
-    <div class="field">
-      <label for="key">Credited answer</label>
-      <div><select id="key">
-        <option value="">Select the credited answer</option>
-        <option value="A">(A)</option><option value="B">(B)</option><option value="C">(C)</option><option value="D">(D)</option><option value="E">(E)</option>
-      </select></div>
+    <div class="field-row">
+      <div class="field">
+        <label for="key">Credited answer</label>
+        <div><select id="key">
+          <option value="">Select the credited answer</option>
+          <option value="A">(A)</option><option value="B">(B)</option><option value="C">(C)</option><option value="D">(D)</option><option value="E">(E)</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="qtypeSel">Question type</label>
+        <div><select id="qtypeSel">
+          <option value="">Guess from the question</option>
+          <optgroup label="Logical Reasoning">
+            <option>Flaw</option><option>Necessary Assumption</option><option>Sufficient Assumption</option>
+            <option>Strengthen</option><option>Weaken</option><option>Evaluate</option>
+            <option>Must Be True</option><option>Most Strongly Supported</option><option>Must Be False</option>
+            <option>Main Conclusion</option><option>Role</option><option>Method of Reasoning</option>
+            <option>Principle</option><option>Parallel Reasoning</option><option>Parallel Flaw</option>
+            <option>Paradox</option><option>Point at Issue</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option>Reading Comprehension</option><option>Other</option>
+          </optgroup>
+        </select></div>
+      </div>
     </div>
     <p class="err" id="entryErr" hidden></p>
     <div class="actions">
       <button class="btn primary" id="drillBtn" type="button">Drill this question</button>
       <button class="btn" id="clearBtn" type="button">Clear boxes</button>
+      <span class="tip fineprint" style="margin:0"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> also starts the drill</span>
     </div>
     <p class="fineprint" id="sampleNote">The question already filled in is a sample written for this page. Clear the boxes and paste your own.</p>
   </section>
@@ -217,6 +253,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     <div class="actions">
       <button class="btn primary" id="checkBtn" type="button" disabled>Check answer</button>
       <button class="btn" id="retryBtn" type="button" hidden>Drill it again</button>
+      <button class="btn" id="nextMissBtn" type="button" hidden>Drill next miss</button>
       <button class="btn" id="newBtn" type="button">New question</button>
     </div>
     <div class="verdict" id="verdict" hidden></div>
@@ -226,8 +263,9 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   <section class="panel" id="logPanel">
     <h2>Drill log</h2>
     <p class="tally" id="tally"></p>
+    <p class="bytype" id="bytype" hidden></p>
     <div class="tablebox" id="logBox"></div>
-    <div class="actions" style="margin-top:10px"><button class="btn small" id="clearLog" type="button" hidden>Clear log</button></div>
+    <div class="actions" style="margin-top:10px"><button class="btn small primary" id="logMissBtn" type="button" hidden>Drill next miss</button><button class="btn small" id="clearLog" type="button" hidden>Clear log</button></div>
   </section>
 </main>
 
@@ -251,9 +289,27 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   try { log = JSON.parse(localStorage.getItem("drillbook.log") || "[]"); if (!Array.isArray(log)) log = []; } catch (e) { log = []; }
   function saveLog() { try { localStorage.setItem("drillbook.log", JSON.stringify(log.slice(-80))); } catch (e) {} }
 
-  $("q").value = SAMPLE_Q;
-  $("ch").value = SAMPLE_CH;
-  $("key").value = "B";
+  // Restore an unsent draft if there is one; otherwise show the sample question.
+  const DRAFT_FIELDS = ["q", "ch", "key", "qtypeSel"];
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem("drillbook.draft") || "null"); } catch (e) { draft = null; }
+  if (draft && (draft.q || draft.ch)) {
+    DRAFT_FIELDS.forEach((f) => { $(f).value = draft[f] || ""; });
+    $("sampleNote").hidden = true;
+  } else {
+    $("q").value = SAMPLE_Q;
+    $("ch").value = SAMPLE_CH;
+    $("key").value = "B";
+  }
+  function saveDraft() {
+    const d = {};
+    DRAFT_FIELDS.forEach((f) => { d[f] = $(f).value; });
+    try { localStorage.setItem("drillbook.draft", JSON.stringify(d)); } catch (e) {}
+  }
+  DRAFT_FIELDS.forEach((f) => $(f).addEventListener("input", () => { saveDraft(); $("sampleNote").hidden = true; }));
+  ["q", "ch"].forEach((f) => $(f).addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("drillBtn").click(); }
+  }));
 
 
   // ---------- parsing ----------
@@ -277,6 +333,44 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     return { choices, firstStart: marks.length ? marks[0].start : -1 };
   }
 
+  // Choices pasted without letters: one per line, lettered A-E in order.
+  function parseUnlettered(text) {
+    const lines = text.split(/\n+/).map((l) => l.trim().replace(/\s+/g, " ")).filter(Boolean);
+    if (lines.length < 2 || lines.length > 5) return { choices: [], firstStart: -1 };
+    return { choices: lines.map((t, i) => ({ l: LETTERS[i], t })), firstStart: 0 };
+  }
+
+  // Best guess at the LR question type from the stem's wording.
+  const TYPE_RULES = [
+    [/parallel|most similar|similar in (its )?(pattern|reasoning)/i, (st) => /flaw|questionable|error/i.test(st) ? "Parallel Flaw" : "Parallel Reasoning"],
+    [/vulnerable to criticism|flaw|error of reasoning|questionable (technique|reasoning)/i, "Flaw"],
+    [/assumption (on which|required|that the argument (requires|depends))|depends on assuming|relies on (the )?assum/i, "Necessary Assumption"],
+    [/follows? logically if|conclusion (is )?properly drawn if|if which one of the following is assumed|enables the conclusion/i, "Sufficient Assumption"],
+    [/most (helps? to )?(justif|strengthen)|strengthens?|provides the most support for/i, "Strengthen"],
+    [/weaken|undermine|calls? into question|casts? (the most )?doubt|counter/i, "Weaken"],
+    [/resolve|reconcile|explain|discrepancy|paradox|apparent conflict/i, "Paradox"],
+    [/evaluat|most useful to (know|determine)|most relevant to/i, "Evaluate"],
+    [/disagree|point at issue|committed to/i, "Point at Issue"],
+    [/(main|overall) (conclusion|point)|accurately expresses the conclusion/i, "Main Conclusion"],
+    [/role|figures? in the argument|function/i, "Role"],
+    [/method|technique|proceeds by|responds? (to|by)|argumentative strategy/i, "Method of Reasoning"],
+    [/principle/i, "Principle"],
+    [/must be false|cannot be true|could be true except/i, "Must Be False"],
+    [/most strongly supported|most strongly support/i, "Most Strongly Supported"],
+    [/must (also )?be true|properly (be )?inferred|follows logically from|must be true/i, "Must Be True"]
+  ];
+  function stemOf(q) {
+    const paras = q.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    const last = paras[paras.length - 1] || "";
+    const lines = last.split(/\n/).map((l) => l.trim()).filter(Boolean);
+    return lines[lines.length - 1] || "";
+  }
+  function guessType(q) {
+    const st = stemOf(q);
+    for (const [re, t] of TYPE_RULES) if (re.test(st)) return typeof t === "function" ? t(st) : t;
+    return "";
+  }
+
   function showErr(msg) { const e = $("entryErr"); e.textContent = msg; e.hidden = false; }
 
   $("drillBtn").onclick = () => {
@@ -285,7 +379,10 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     const chText = $("ch").value.trim();
     if (!q) return showErr("Paste the question into the first box first.");
     let parsed;
-    if (chText) parsed = parseChoices(chText, false);
+    if (chText) {
+      parsed = parseChoices(chText, false);
+      if (parsed.choices.length < 2) parsed = parseUnlettered(chText);
+    }
     else {
       parsed = parseChoices(q, true);
       if (parsed.choices.length >= 2) q = q.slice(0, parsed.firstStart).trim();
@@ -294,12 +391,13 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     const key = $("key").value || null;
     if (!key) return showErr("Select the credited answer so your pick can be graded.");
     if ( !parsed.choices.some((c) => c.l === key)) return showErr("You marked (" + key + ") as the credited answer, but there's no choice (" + key + ") in the list.");
-    load({ q, choices: parsed.choices, key, type: "" });
+    load({ q, choices: parsed.choices, key, type: $("qtypeSel").value || guessType(q) });
   };
 
   $("clearBtn").onclick = () => {
-    $("q").value = ""; $("ch").value = ""; $("key").value = "";
+    $("q").value = ""; $("ch").value = ""; $("key").value = ""; $("qtypeSel").value = "";
     $("entryErr").hidden = true; $("sampleNote").hidden = true;
+    saveDraft();
     $("q").focus();
   };
 
@@ -318,7 +416,11 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   function renderStem(text) {
     const box = $("stem");
     box.replaceChildren();
-    const paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    let paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    if (paras.length === 1) {
+      const lines = paras[0].split(/\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length > 1) paras = [lines.slice(0, -1).join(" "), lines[lines.length - 1]];
+    }
     paras.forEach((p, i) => {
       const el = document.createElement("p");
       el.textContent = p.replace(/\s*\n\s*/g, " ");
@@ -339,8 +441,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
       inp.onchange = () => { chosen = c.l; $("checkBtn").disabled = false; };
       const b = document.createElement("span"); b.className = "bubble"; b.textContent = c.l; b.setAttribute("aria-hidden", "true");
       const t = document.createElement("span"); t.className = "ctext"; t.textContent = c.t;
-      const note = document.createElement("span"); note.className = "hnote"; note.textContent = "Hidden";
-      lab.append(inp, b, t, note);
+      lab.append(inp, b, t);
       const hide = document.createElement("button");
       hide.type = "button"; hide.className = "hide-btn"; hide.textContent = "Hide";
       hide.setAttribute("aria-label", "Hide answer " + c.l);
@@ -369,7 +470,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     document.querySelectorAll("#choices input").forEach((i) => { i.checked = false; i.disabled = false; });
     $("choices").classList.remove("locked");
     $("checkBtn").disabled = true; $("checkBtn").hidden = false;
-    $("retryBtn").hidden = true;
+    $("retryBtn").hidden = true; $("nextMissBtn").hidden = true;
     $("verdict").hidden = true;
     $("qtype").textContent = cur.type ? cur.type : "";
     startClock();
@@ -429,7 +530,8 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   $("newBtn").onclick = () => {
     clearInterval(tick);
     $("drill").hidden = true;
-    $("q").value = ""; $("ch").value = ""; $("key").value = ""; $("sampleNote").hidden = true;
+    $("q").value = ""; $("ch").value = ""; $("key").value = ""; $("qtypeSel").value = ""; $("sampleNote").hidden = true;
+    saveDraft();
     $("entry").scrollIntoView({ block: "start" });
     $("q").focus({ preventScroll: true });
   };
@@ -461,6 +563,11 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     const t = e.target;
     if (t && (t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.tagName === "INPUT" && t.type !== "radio")) return;
     const k = e.key.toLowerCase();
+    if (k === "enter") {
+      if (t && t.tagName === "BUTTON") return;
+      if (!$("checkBtn").hidden && !$("checkBtn").disabled) { e.preventDefault(); $("checkBtn").click(); }
+      return;
+    }
     const colors = { "1": "yellow", "2": "green", "3": "blue", "4": "pink" };
     if (colors[k]) setTool(tool === colors[k] ? null : colors[k]);
     else if (k === "e") setTool(tool === "eraser" ? null : "eraser");
@@ -536,6 +643,29 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
 
   $("hlClear").onclick = () => { document.querySelectorAll("#drill mark.hl").forEach(unwrap); };
 
+  // ---------- misses ----------
+  // A question counts as missed while its most recent attempt was wrong.
+  function missedNow() {
+    const last = new Map();
+    log.forEach((r) => last.set(r.q, r));
+    return [...last.values()].filter((r) => !r.ok);
+  }
+  function drillNextMiss() {
+    const misses = missedNow();
+    if (!misses.length) return;
+    const next = misses.find((r) => !cur || r.q !== cur.q) || misses[0];
+    load({ q: next.q, choices: next.choices, key: next.key, type: next.type });
+  }
+  $("nextMissBtn").onclick = drillNextMiss;
+  $("logMissBtn").onclick = drillNextMiss;
+  function updateMissButtons() {
+    const n = missedNow().length;
+    const label = "Drill next miss (" + n + ")";
+    $("logMissBtn").hidden = !n; $("logMissBtn").textContent = label;
+    const others = missedNow().filter((r) => !cur || r.q !== cur.q).length;
+    $("nextMissBtn").hidden = !graded || !others; $("nextMissBtn").textContent = "Drill next miss (" + others + ")";
+  }
+
   // ---------- log ----------
   function renderLog() {
     const box = $("logBox");
@@ -545,11 +675,27 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     if (!log.length) {
       const p = document.createElement("p"); p.className = "empty";
       p.textContent = "No questions drilled yet. Each one you check is listed here, and you can drill any missed question again.";
-      box.replaceChildren(p); $("clearLog").hidden = true; return;
+      box.replaceChildren(p); $("clearLog").hidden = true; $("bytype").hidden = true; updateMissButtons(); return;
     }
     const avg = Math.round(log.reduce((s, r) => s + (r.secs || 0), 0) / log.length);
     const parts = [["Drilled ", log.length], [" · Right ", right], [" · Missed ", log.length - right], [" · Avg time ", fmt(avg)]];
     parts.forEach(([l, v]) => { tally.appendChild(document.createTextNode(l)); const b = document.createElement("b"); b.textContent = v; tally.appendChild(b); });
+
+    const byType = new Map();
+    log.forEach((r) => { const t = r.type || "Untyped"; const o = byType.get(t) || { n: 0, ok: 0 }; o.n++; if (r.ok) o.ok++; byType.set(t, o); });
+    const bt = $("bytype");
+    bt.replaceChildren();
+    if (byType.size > 1 || !byType.has("Untyped")) {
+      bt.appendChild(document.createTextNode("By type: "));
+      [...byType.entries()].sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).forEach(([t, o], i) => {
+        if (i) bt.appendChild(document.createTextNode(" · "));
+        const sp = document.createElement("span");
+        sp.textContent = t + " " + o.ok + "/" + o.n;
+        if (o.n >= 2 && o.ok / o.n < 0.6) sp.className = "weak";
+        bt.appendChild(sp);
+      });
+      bt.hidden = false;
+    } else bt.hidden = true;
 
     const table = document.createElement("table");
     const head = document.createElement("tr");
@@ -574,6 +720,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     table.append(thead, tbody);
     box.replaceChildren(table);
     $("clearLog").hidden = false;
+    updateMissButtons();
   }
 
   let confirmClear = false;
