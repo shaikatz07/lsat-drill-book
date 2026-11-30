@@ -101,6 +101,17 @@ mark.hl[data-c="pink"] { background: var(--hl-pink); }
 .stem p.ask { font-weight: bold; }
 
 .choices { list-style: none; margin: 6px 0 16px; padding: 0; display: grid; gap: 4px; max-width: 66ch; }
+.choices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: start; }
+.hide-btn { font-family: var(--sans); font-size: 11px; color: var(--muted); background: none; border: 0; padding: 10px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.hide-btn:hover { color: var(--ink); }
+.hide-btn:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
+.choices .hnote { display: none; font-family: var(--sans); font-size: 12px; font-style: italic; color: var(--muted); align-self: center; }
+.choices li.eliminated .ctext { display: none; }
+.choices li.eliminated .hnote { display: block; }
+.choices li.eliminated label { cursor: default; padding-block: 3px; }
+.choices li.eliminated label:hover { background: none; }
+.choices li.eliminated .bubble { opacity: 0.35; text-decoration: line-through; }
+.choices.locked .hide-btn { display: none; }
 .choices label { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 7px 8px; border: 1px solid transparent; cursor: pointer; font-size: 16.5px; line-height: 1.5; }
 .choices label:hover { background: var(--note-bg); }
 .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -328,14 +339,32 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
       inp.onchange = () => { chosen = c.l; $("checkBtn").disabled = false; };
       const b = document.createElement("span"); b.className = "bubble"; b.textContent = c.l; b.setAttribute("aria-hidden", "true");
       const t = document.createElement("span"); t.className = "ctext"; t.textContent = c.t;
-      lab.append(inp, b, t);
-      li.appendChild(lab);
+      const note = document.createElement("span"); note.className = "hnote"; note.textContent = "Hidden";
+      lab.append(inp, b, t, note);
+      const hide = document.createElement("button");
+      hide.type = "button"; hide.className = "hide-btn"; hide.textContent = "Hide";
+      hide.setAttribute("aria-label", "Hide answer " + c.l);
+      hide.onclick = () => setEliminated(li, !li.classList.contains("eliminated"));
+      li.append(lab, hide);
       ol.appendChild(li);
     });
   }
 
+  // Hides a choice you've ruled out. A hidden choice can't be picked until you show it again.
+  function setEliminated(li, on) {
+    li.classList.toggle("eliminated", on);
+    const inp = li.querySelector("input");
+    const btn = li.querySelector(".hide-btn");
+    inp.disabled = on;
+    btn.textContent = on ? "Show" : "Hide";
+    btn.setAttribute("aria-label", (on ? "Show answer " : "Hide answer ") + li.dataset.l);
+    if (on && inp.checked) { inp.checked = false; chosen = null; $("checkBtn").disabled = true; }
+  }
+  function showAllChoices() { document.querySelectorAll("#choices li.eliminated").forEach((li) => setEliminated(li, false)); }
+
   function resetAttempt() {
     chosen = null; graded = false;
+    showAllChoices();
     document.querySelectorAll("#choices li").forEach((li) => { li.className = ""; });
     document.querySelectorAll("#choices input").forEach((i) => { i.checked = false; i.disabled = false; });
     $("choices").classList.remove("locked");
@@ -363,6 +392,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     clearInterval(tick);
     secs = Math.floor((Date.now() - t0) / 1000);
     $("clock").textContent = fmt(secs);
+    showAllChoices();
     $("choices").classList.add("locked");
     document.querySelectorAll("#choices input").forEach((i) => { i.disabled = true; });
     $("checkBtn").hidden = true;
@@ -411,7 +441,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   let suppressClick = false;
   const TIPS = {
     off: "Pick a color, then drag across text to highlight it.",
-    color: "Drag across text to highlight it. Click the active color again, or press Esc, to go back to picking answers.",
+    color: "Drag across text to highlight it. Click a bubble to pick your answer. Press Esc or click the color again to turn the highlighter off.",
     eraser: "Click a highlight to erase it, or drag across text to erase every highlight it touches."
   };
   function setTool(t) {
@@ -484,6 +514,8 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     parent.normalize();
   }
 
+  // A fresh press starts clean, so a drag that never produced a click can't swallow the next one.
+  $("drill").addEventListener("mousedown", () => { suppressClick = false; });
   $("drill").addEventListener("mouseup", (e) => {
     if (!tool || e.target.closest(".tools")) return;
     if (applyTool()) suppressClick = true;
@@ -496,10 +528,10 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     if (!tool || e.target.closest(".tools")) return;
     const inChoice = e.target.closest("#choices label");
     const mark = e.target.closest("mark.hl");
+    // Finishing a drag shouldn't also pick the answer it ended on.
     if (suppressClick) { suppressClick = false; if (inChoice) e.preventDefault(); return; }
-    if (mark && tool === "eraser") { e.preventDefault(); unwrap(mark); return; }
-    if (mark) { e.preventDefault(); mark.dataset.c = tool; return; }
-    if (inChoice) e.preventDefault();
+    // Erasing one highlight by clicking it. Any other plain click picks the answer as usual.
+    if (mark && tool === "eraser") { e.preventDefault(); unwrap(mark); }
   }, true);
 
   $("hlClear").onclick = () => { document.querySelectorAll("#drill mark.hl").forEach(unwrap); };
