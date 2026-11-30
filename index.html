@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>LSAT Drill Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one plain column under a navy masthead, like an old prep-course site. Single light theme by choice. */
+:root {
+  --ground: #e4e7eb;
+  --paper: #ffffff;
+  --ink: #1c1f24;
+  --muted: #5b6472;
+  --rule: #c3c9d1;
+  --navy: #1d2f4f;
+  --navy-2: #2c4573;
+  --gold: #b48a2c;
+  --link: #1b4d8c;
+  --right: #2c6a2f;
+  --right-bg: #edf5ec;
+  --wrong: #9e1f1f;
+  --wrong-bg: #fbeeee;
+  --note-bg: #f4f6f9;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: Verdana, Tahoma, Geneva, "DejaVu Sans", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 780px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--link); }
+
+.masthead { background: var(--navy); border-bottom: 3px solid var(--gold); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.masthead .wrap { padding-block: 18px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+.brand { font-family: var(--serif); font-size: 28px; font-weight: bold; color: #fff; text-decoration: none; letter-spacing: 0.2px; }
+.brand span { color: #d9c08a; font-weight: normal; font-style: italic; }
+.tagline { font-family: var(--sans); font-size: 12px; color: #b9c4d6; }
+
+main.wrap { padding-block: 22px 8px; display: grid; gap: 20px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); padding: 18px 22px 22px; min-width: 0; }
+.panel h2 { font-family: var(--serif); font-size: 20px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); color: var(--navy); text-wrap: balance; }
+.help { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.6; max-width: 62ch; }
+
+.field { display: grid; gap: 4px; margin-bottom: 14px; }
+.field label, .lbl { font-family: var(--sans); font-size: 12px; font-weight: bold; color: var(--ink); }
+.field small { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: normal; }
+textarea, select { font: inherit; font-family: var(--serif); font-size: 15px; color: var(--ink); background: #fff; border: 1px solid #9aa3af; border-radius: 2px; padding: 8px 9px; width: 100%; }
+textarea { resize: vertical; line-height: 1.5; }
+select { width: auto; font-family: var(--sans); font-size: 13px; padding: 5px 6px; }
+textarea:focus, select:focus { outline: 2px solid var(--navy-2); outline-offset: 0; border-color: var(--navy-2); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.btn { font-family: var(--sans); font-size: 13px; padding: 6px 14px; color: var(--ink); background: linear-gradient(#fdfdfd, #e3e6ea); border: 1px solid #949dab; border-radius: 3px; cursor: pointer; }
+.btn:hover { background: linear-gradient(#ffffff, #d9dde3); }
+.btn:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+.btn.primary { color: #fff; background: linear-gradient(#34507f, #1d2f4f); border-color: #16243d; font-weight: bold; }
+.btn.primary:hover { background: linear-gradient(#3c5b8f, #22375c); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.small { font-size: 11px; padding: 3px 8px; }
+.err { font-family: var(--sans); font-size: 12.5px; color: var(--wrong); background: var(--wrong-bg); border: 1px solid #e3b9b9; padding: 7px 10px; margin: 0 0 12px; }
+.fineprint { font-family: var(--sans); font-size: 11px; color: var(--muted); margin: 12px 0 0; }
+
+/* The drill page */
+.drillhead { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; font-family: var(--sans); font-size: 12px; color: var(--muted); border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 14px; }
+.drillhead .qnum { font-family: var(--serif); font-size: 18px; font-weight: bold; color: var(--ink); }
+.qtype { font-style: italic; }
+.clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock b { font-size: 14px; color: var(--ink); }
+.clock.over b { color: var(--wrong); }
+.stem { font-size: 17px; line-height: 1.65; max-width: 66ch; }
+.stem p { margin: 0 0 12px; }
+.stem p.ask { font-weight: bold; }
+
+.choices { list-style: none; margin: 6px 0 16px; padding: 0; display: grid; gap: 4px; max-width: 66ch; }
+.choices label { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 7px 8px; border: 1px solid transparent; cursor: pointer; font-size: 16.5px; line-height: 1.5; }
+.choices label:hover { background: var(--note-bg); }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bubble { width: 26px; height: 26px; border: 1.5px solid #333; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 13px; font-weight: bold; margin-top: 1px; background: #fff; }
+.choices input:checked + .bubble { background: var(--ink); color: #fff; border-color: var(--ink); }
+.choices input:focus-visible + .bubble { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+.choices.locked label { cursor: default; }
+.choices.locked label:hover { background: none; }
+.choices li.is-right label { background: var(--right-bg); border-color: #b5d3b2; }
+.choices li.is-right .bubble { border-color: var(--right); color: var(--right); }
+.choices li.is-right input:checked + .bubble { background: var(--right); color: #fff; }
+.choices li.is-wrong label { background: var(--wrong-bg); border-color: #e3b9b9; }
+.choices li.is-wrong input:checked + .bubble { background: var(--wrong); border-color: var(--wrong); }
+.choices li.is-wrong .ctext { text-decoration: line-through; text-decoration-color: rgba(158,31,31,.55); }
+
+.verdict { font-family: var(--sans); font-size: 13.5px; padding: 9px 12px; margin: 14px 0 0; border: 1px solid var(--rule); background: var(--note-bg); }
+.verdict.ok { color: var(--right); background: var(--right-bg); border-color: #b5d3b2; }
+.verdict.no { color: var(--wrong); background: var(--wrong-bg); border-color: #e3b9b9; }
+.verdict b { font-size: 14.5px; }
+
+.explain { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.explain h3 { font-size: 17px; margin: 0 0 8px; color: var(--navy); }
+.extext { max-width: 66ch; font-size: 16px; line-height: 1.65; }
+.extext p { margin: 0 0 11px; }
+.extext h4 { font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--navy-2); margin: 16px 0 4px; }
+.extext h4:first-child { margin-top: 0; }
+.extext .thinking { font-family: var(--sans); font-size: 13px; color: var(--muted); font-style: italic; }
+.fu-q { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 18px 0 6px; padding-left: 10px; border-left: 3px solid var(--rule); white-space: pre-wrap; }
+.fu-form { margin-top: 16px; display: grid; gap: 6px; }
+
+/* Session log */
+.tally { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+.tally b { color: var(--ink); }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 12px; font-variant-numeric: tabular-nums; }
+th { text-align: left; background: #eef1f5; border-bottom: 1px solid var(--rule); padding: 6px 8px; font-weight: bold; white-space: nowrap; }
+td { border-bottom: 1px solid #e3e6ea; padding: 6px 8px; vertical-align: top; }
+td.snip { font-family: var(--serif); font-size: 13px; color: var(--muted); min-width: 180px; }
+tr:nth-child(even) td { background: #fafbfc; }
+.res-ok { color: var(--right); font-weight: bold; }
+.res-no { color: var(--wrong); font-weight: bold; }
+.empty { font-family: var(--sans); font-size: 12.5px; color: var(--muted); font-style: italic; margin: 0; }
+
+footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11px; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .panel { padding: 14px 14px 18px; }
+  .brand { font-size: 24px; }
+  .stem { font-size: 16px; }
+  .choices label { font-size: 15.5px; grid-template-columns: 28px 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#entry">LSAT <span>Drill Book</span></a>
+    <span class="tagline">Paste a question. Bubble an answer. Learn from every miss.</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="entry">
+    <h2>Enter a question</h2>
+    <p class="help">Paste the stimulus and the question stem in the first box and the five answer choices in the second. If you have the credited answer, select it below and your answer is graded instantly. If you don't, Claude works out the credited answer. When you miss a question, Claude explains why.</p>
+
+    <div class="field">
+      <label for="q">Stimulus and question stem</label>
+      <textarea id="q" rows="9" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="ch">Answer choices <small>(one per line, starting with (A), (B), and so on)</small></label>
+      <textarea id="ch" rows="7" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="key">Credited answer <small>(optional)</small></label>
+      <div><select id="key">
+        <option value="">I don't know it, so let Claude decide</option>
+        <option value="A">(A)</option><option value="B">(B)</option><option value="C">(C)</option><option value="D">(D)</option><option value="E">(E)</option>
+      </select></div>
+    </div>
+    <p class="err" id="entryErr" hidden></p>
+    <div class="actions">
+      <button class="btn primary" id="drillBtn" type="button">Drill this question</button>
+      <button class="btn" id="clearBtn" type="button">Clear boxes</button>
+    </div>
+    <p class="fineprint" id="sampleNote">The question already filled in is a sample written for this page. Clear the boxes and paste your own.</p>
+  </section>
+
+  <section class="panel" id="drill" hidden>
+    <div class="drillhead">
+      <span class="qnum" id="qnum">Question 1</span>
+      <span class="qtype" id="qtype"></span>
+      <span class="clock" id="clockBox"><b id="clock">0:00</b> &nbsp;target 1:25</span>
+    </div>
+    <div class="stem" id="stem"></div>
+    <ol class="choices" id="choices"></ol>
+    <div class="actions">
+      <button class="btn primary" id="checkBtn" type="button" disabled>Check answer</button>
+      <button class="btn" id="retryBtn" type="button" hidden>Drill it again</button>
+      <button class="btn" id="explainBtn" type="button" hidden>Explain it anyway</button>
+      <button class="btn" id="newBtn" type="button">New question</button>
+    </div>
+    <div class="verdict" id="verdict" hidden></div>
+
+    <div class="explain" id="explain" hidden>
+      <h3>Explanation</h3>
+      <div class="extext" id="exText"></div>
+      <div class="actions"><button class="btn small" id="stopBtn" type="button" hidden>Stop</button></div>
+      <form class="fu-form" id="fuForm" hidden>
+        <label class="lbl" for="fu">Still stuck? Ask a follow-up question</label>
+        <textarea id="fu" rows="2" placeholder="Example: Why isn't (A) a flaw too?"></textarea>
+        <div class="actions"><button class="btn" type="submit" id="fuBtn">Ask</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel" id="logPanel">
+    <h2>Drill log</h2>
+    <p class="tally" id="tally"></p>
+    <div class="tablebox" id="logBox"></div>
+    <div class="actions" style="margin-top:10px"><button class="btn small" id="clearLog" type="button" hidden>Clear log</button></div>
+  </section>
+</main>
+
+<footer class="wrap">Not affiliated with or endorsed by LSAC. LSAT is a registered trademark of the Law School Admission Council. Your drill log is saved only in this browser.</footer>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const LETTERS = "ABCDE";
+  const TARGET = 85;
+
+  const SAMPLE_Q = "Councilmember: Since the city installed red-light cameras at the Elm Street intersection last year, collisions there have fallen by 40 percent. Over the same period, collisions at the city's other major intersections, none of which have cameras, did not decline at all. Clearly, then, installing red-light cameras at every major intersection would substantially reduce the total number of collisions in the city.\n\nThe councilmember's reasoning is most vulnerable to criticism on the grounds that it";
+  const SAMPLE_CH = "(A) fails to consider that collisions at Elm Street may have declined for reasons unrelated to the cameras\n(B) presumes without justification that a measure effective at one intersection will be similarly effective at intersections that may differ from it in relevant ways\n(C) relies on a statistic expressed as a percentage rather than as a number of collisions\n(D) assumes that red-light cameras are the only means of reducing collisions\n(E) overlooks the possibility that some drivers object to red-light cameras";
+
+  let sample = null;
+  let cur = null;
+  let chosen = null;
+  let graded = false;
+  let t0 = 0, tick = null, secs = 0;
+  let ctl = null;
+  let convo = [];
+  let busy = false;
+  let log = [];
+
+  try { log = JSON.parse(localStorage.getItem("drillbook.log") || "[]"); if (!Array.isArray(log)) log = []; } catch (e) { log = []; }
+  function saveLog() { try { localStorage.setItem("drillbook.log", JSON.stringify(log.slice(-80))); } catch (e) {} }
+
+  $("q").value = SAMPLE_Q;
+  $("ch").value = SAMPLE_CH;
+  $("key").value = "B";
+
+  claude.use("sample").then((s) => { sample = s; }).catch(() => { sample = null; });
+
+  // ---------- parsing ----------
+  function parseChoices(text, strict) {
+    const marks = [];
+    let pos = 0;
+    for (const L of LETTERS) {
+      const re = strict
+        ? new RegExp("(?:^|\\n)[ \\t]*\\(?" + L + "[).:][ \\t]*|\\(" + L + "\\)[ \\t]*", "g")
+        : new RegExp("(?:^|\\s)\\(?" + L + "[).:]\\s*", "g");
+      re.lastIndex = pos;
+      const m = re.exec(text);
+      if (!m) break;
+      marks.push({ L, start: m.index, end: m.index + m[0].length });
+      pos = m.index + m[0].length;
+    }
+    const choices = marks.map((mk, i) => ({
+      l: mk.L,
+      t: text.slice(mk.end, i + 1 < marks.length ? marks[i + 1].start : text.length).trim().replace(/\s+/g, " ")
+    })).filter((c) => c.t);
+    return { choices, firstStart: marks.length ? marks[0].start : -1 };
+  }
+
+  function showErr(msg) { const e = $("entryErr"); e.textContent = msg; e.hidden = false; }
+
+  $("drillBtn").onclick = () => {
+    $("entryErr").hidden = true;
+    let q = $("q").value.trim();
+    const chText = $("ch").value.trim();
+    if (!q) return showErr("Paste the question into the first box first.");
+    let parsed;
+    if (chText) parsed = parseChoices(chText, false);
+    else {
+      parsed = parseChoices(q, true);
+      if (parsed.choices.length >= 2) q = q.slice(0, parsed.firstStart).trim();
+    }
+    if (parsed.choices.length < 2) return showErr("Couldn't find the answer choices. Put each one on its own line, starting with (A), (B), (C), and so on.");
+    const key = $("key").value || null;
+    if (key && !parsed.choices.some((c) => c.l === key)) return showErr("You marked (" + key + ") as the credited answer, but there's no choice (" + key + ") in the list.");
+    load({ q, choices: parsed.choices, key, type: "" });
+  };
+
+  $("clearBtn").onclick = () => {
+    $("q").value = ""; $("ch").value = ""; $("key").value = "";
+    $("entryErr").hidden = true; $("sampleNote").hidden = true;
+    $("q").focus();
+  };
+
+  // ---------- drilling ----------
+  function load(item) {
+    abortCall();
+    cur = { q: item.q, choices: item.choices, key: item.key || null, type: item.type || "" };
+    $("qnum").textContent = "Question " + (log.length + 1);
+    renderStem(cur.q);
+    renderChoices();
+    resetAttempt();
+    $("drill").hidden = false;
+    $("drill").scrollIntoView({ block: "start" });
+  }
+
+  function renderStem(text) {
+    const box = $("stem");
+    box.replaceChildren();
+    const paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    paras.forEach((p, i) => {
+      const el = document.createElement("p");
+      el.textContent = p.replace(/\s*\n\s*/g, " ");
+      if (paras.length > 1 && i === paras.length - 1) el.className = "ask";
+      box.appendChild(el);
+    });
+  }
+
+  function renderChoices() {
+    const ol = $("choices");
+    ol.replaceChildren();
+    cur.choices.forEach((c) => {
+      const li = document.createElement("li");
+      li.dataset.l = c.l;
+      const lab = document.createElement("label");
+      const inp = document.createElement("input");
+      inp.type = "radio"; inp.name = "ans"; inp.value = c.l; inp.id = "ans-" + c.l;
+      inp.onchange = () => { chosen = c.l; $("checkBtn").disabled = false; };
+      const b = document.createElement("span"); b.className = "bubble"; b.textContent = c.l; b.setAttribute("aria-hidden", "true");
+      const t = document.createElement("span"); t.className = "ctext"; t.textContent = c.t;
+      lab.append(inp, b, t);
+      li.appendChild(lab);
+      ol.appendChild(li);
+    });
+  }
+
+  function resetAttempt() {
+    chosen = null; graded = false; convo = [];
+    document.querySelectorAll("#choices li").forEach((li) => { li.className = ""; });
+    document.querySelectorAll("#choices input").forEach((i) => { i.checked = false; i.disabled = false; });
+    $("choices").classList.remove("locked");
+    $("checkBtn").disabled = true; $("checkBtn").hidden = false;
+    $("retryBtn").hidden = true; $("explainBtn").hidden = true;
+    $("verdict").hidden = true;
+    $("explain").hidden = true; $("exText").replaceChildren(); $("fuForm").hidden = true;
+    $("qtype").textContent = cur.type ? cur.type : "";
+    startClock();
+  }
+
+  function startClock() {
+    clearInterval(tick);
+    t0 = Date.now(); secs = 0;
+    $("clock").textContent = "0:00"; $("clockBox").classList.remove("over");
+    tick = setInterval(() => {
+      secs = Math.floor((Date.now() - t0) / 1000);
+      $("clock").textContent = fmt(secs);
+      $("clockBox").classList.toggle("over", secs > TARGET);
+    }, 500);
+  }
+  function fmt(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+  $("checkBtn").onclick = () => {
+    if (!chosen) return;
+    clearInterval(tick);
+    secs = Math.floor((Date.now() - t0) / 1000);
+    $("clock").textContent = fmt(secs);
+    $("choices").classList.add("locked");
+    document.querySelectorAll("#choices input").forEach((i) => { i.disabled = true; });
+    $("checkBtn").hidden = true;
+    $("retryBtn").hidden = false;
+
+    if (cur.key) {
+      grade(cur.key);
+      if (chosen !== cur.key) explain();
+      else $("explainBtn").hidden = false;
+    } else if (sample) {
+      setVerdict("", "Checking your answer with Claude. This can take up to a minute.");
+      explain();
+    } else {
+      setVerdict("", "This question has no credited answer, so it can't be graded here. Click New question and select the credited answer, or open this page in Claude to have Claude grade it.");
+    }
+  };
+
+  function setVerdict(cls, text, boldPart) {
+    const v = $("verdict");
+    v.className = "verdict" + (cls ? " " + cls : "");
+    v.replaceChildren();
+    if (boldPart) { const b = document.createElement("b"); b.textContent = boldPart + " "; v.appendChild(b); }
+    v.appendChild(document.createTextNode(text));
+    v.hidden = false;
+  }
+
+  function grade(key) {
+    if (graded) return;
+    graded = true;
+    cur.key = key;
+    const ok = chosen === key;
+    document.querySelectorAll("#choices li").forEach((li) => {
+      if (li.dataset.l === key) li.classList.add("is-right");
+      else if (li.dataset.l === chosen) li.classList.add("is-wrong");
+    });
+    if (ok) setVerdict("ok", "(" + key + ") is the credited answer. Time: " + fmt(secs) + ".", "Correct.");
+    else setVerdict("no", "You chose (" + chosen + "). The credited answer is (" + key + "). Time: " + fmt(secs) + ".", "Missed.");
+    log.push({ q: cur.q, choices: cur.choices, key, type: cur.type, chosen, ok, secs, at: Date.now() });
+    saveLog(); renderLog();
+  }
+
+  $("retryBtn").onclick = () => { abortCall(); resetAttempt(); $("drill").scrollIntoView({ block: "start" }); };
+  $("explainBtn").onclick = () => { $("explainBtn").hidden = true; explain(); };
+  $("newBtn").onclick = () => {
+    abortCall(); clearInterval(tick);
+    $("drill").hidden = true;
+    $("q").value = ""; $("ch").value = ""; $("key").value = ""; $("sampleNote").hidden = true;
+    $("entry").scrollIntoView({ block: "start" });
+    $("q").focus({ preventScroll: true });
+  };
+
+  // ---------- Claude ----------
+  function choicesText() { return cur.choices.map((c) => "(" + c.l + ") " + c.t).join("\n"); }
+
+  function buildPrompt() {
+    return [
+      "You are an experienced LSAT tutor. A student is drilling one LSAT question and needs your help.",
+      "",
+      "QUESTION:",
+      cur.q,
+      "",
+      "ANSWER CHOICES:",
+      choicesText(),
+      "",
+      "CREDITED ANSWER: " + (cur.key ? "(" + cur.key + ")" : "not given. Work it out carefully yourself before writing."),
+      "STUDENT CHOSE: (" + chosen + ")",
+      "",
+      "Reply in exactly this format.",
+      "Line 1: ANSWER: <the credited answer letter only>",
+      "Line 2: TYPE: <the question type, such as Flaw, Necessary Assumption, Sufficient Assumption, Strengthen, Weaken, Inference, Principle, Parallel Reasoning, Method of Reasoning, Main Point, Paradox, Point at Issue, or for reading comprehension a type such as Main Point, Inference, Author's Attitude, Function>",
+      "Then a blank line, then the explanation. Use these section labels, each alone on its own line with nothing else on the line:",
+      "If the student chose wrong: \"The argument\", \"Why (" + chosen + ") is wrong\", \"Why (X) is right\" (X = credited letter), \"Takeaway\".",
+      "If the student chose right: \"The argument\", \"Why (X) is right\", \"Takeaway\".",
+      "Under \"The argument\", break down the core: conclusion, support, and the gap. Explain the trap that made the wrong answer tempting. The takeaway is one or two sentences the student can reuse on future questions of this type.",
+      "Write plain text only: no markdown, no asterisks, no bullet symbols, no # headings. Talk directly to the student, plainly, like a good tutor. Stay under 320 words."
+    ].join("\n");
+  }
+
+  const LABEL_RE = /^(the argument|the passage|the stimulus|why \([a-e]\) is (wrong|right|correct|incorrect)|takeaway)\s*:?$/i;
+
+  function renderInto(box, text) {
+    const clean = text.replace(/\r/g, "").replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
+    const lines = clean.split("\n");
+    const out = [];
+    let para = [];
+    const flush = () => { if (para.length) { const p = document.createElement("p"); p.textContent = para.join(" "); out.push(p); para = []; } };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (/^(ANSWER|TYPE)\s*:/i.test(line)) continue;
+      if (!line) { flush(); continue; }
+      if (LABEL_RE.test(line)) { flush(); const h = document.createElement("h4"); h.textContent = line.replace(/:$/, ""); out.push(h); continue; }
+      para.push(line.replace(/^[-•]\s+/, ""));
+    }
+    flush();
+    box.replaceChildren(...out);
+  }
+
+  function thinking(box, msg) {
+    const p = document.createElement("p"); p.className = "thinking"; p.textContent = msg; box.replaceChildren(p);
+  }
+
+  function readHeader(text) {
+    const a = text.match(/^\s*ANSWER\s*:\s*\(?([A-E])\b/im);
+    const t = text.match(/^\s*TYPE\s*:\s*(.+)$/im);
+    if (t && !cur.type) { cur.type = t[1].trim().replace(/\*+/g, ""); $("qtype").textContent = cur.type; }
+    if (a && !graded && cur.choices.some((c) => c.l === a[1])) grade(a[1]);
+  }
+
+  const ERR_COPY = {
+    not_granted: "Claude explanations are off for this page. You can still grade answers by selecting the credited answer when you enter a question.",
+    sampling_disabled: "Claude explanations aren't available on this account right now.",
+    rate_limited: "Too many requests at once. Wait a minute, then try again.",
+    prompt_too_large: "That question is too long to send. Trim the passage and try again.",
+    cancelled: "Stopped."
+  };
+
+  function abortCall() { if (ctl) { ctl.abort(); ctl = null; } busy = false; $("stopBtn").hidden = true; }
+
+  async function runCall(box, onDone) {
+    busy = true;
+    ctl = new AbortController();
+    $("stopBtn").hidden = false; $("fuForm").hidden = true;
+    thinking(box, "Claude is working through the question…");
+    try {
+      const res = await sample(convo.slice(), {
+        signal: ctl.signal,
+        cache: convo.length > 1 ? false : undefined,
+        onText: ({ text }) => { renderInto(box, text); if (onDone === "first") readHeader(text); }
+      });
+      renderInto(box, res.text);
+      if (onDone === "first") readHeader(res.text);
+      convo.push({ role: "assistant", content: res.text });
+      if (onDone === "first" && !graded) setVerdict("", "Claude didn't name a credited answer. Read the explanation below.");
+      $("fuForm").hidden = false;
+    } catch (e) {
+      const msg = ERR_COPY[e && e.code] || "The explanation didn't come through. Click Drill it again, then check your answer to retry.";
+      if (e && e.text) renderInto(box, e.text); else box.replaceChildren();
+      const p = document.createElement("p"); p.className = "thinking"; p.textContent = msg; box.appendChild(p);
+      if (onDone === "first" && !graded && !cur.key) setVerdict("", "Couldn't check this answer with Claude.");
+      convo = convo.slice(0, -1);
+    } finally {
+      busy = false; ctl = null; $("stopBtn").hidden = true;
+    }
+  }
+
+  function explain() {
+    $("explain").hidden = false;
+    if (!sample) {
+      thinking($("exText"), "Explanations come from Claude, and Claude isn't reachable from this view. Open this page in Claude to get explanations.");
+      return;
+    }
+    convo = [{ role: "user", content: buildPrompt() }];
+    runCall($("exText"), "first");
+  }
+
+  $("stopBtn").onclick = () => { if (ctl) ctl.abort(); };
+
+  $("fuForm").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const q = $("fu").value.trim();
+    if (!q || busy || !sample) return;
+    $("fu").value = "";
+    const qEl = document.createElement("div"); qEl.className = "fu-q"; qEl.textContent = "You asked: " + q;
+    const aEl = document.createElement("div");
+    $("exText").append(qEl, aEl);
+    convo.push({ role: "user", content: q + "\n\n(Answer as the same tutor, in plain text with no markdown, under 200 words.)" });
+    runCall(aEl, "followup");
+  });
+
+  // ---------- log ----------
+  function renderLog() {
+    const box = $("logBox");
+    const right = log.filter((r) => r.ok).length;
+    const tally = $("tally");
+    tally.replaceChildren();
+    if (!log.length) {
+      const p = document.createElement("p"); p.className = "empty";
+      p.textContent = "No questions drilled yet. Each one you check is listed here, and you can drill any missed question again.";
+      box.replaceChildren(p); $("clearLog").hidden = true; return;
+    }
+    const avg = Math.round(log.reduce((s, r) => s + (r.secs || 0), 0) / log.length);
+    const parts = [["Drilled ", log.length], [" · Right ", right], [" · Missed ", log.length - right], [" · Avg time ", fmt(avg)]];
+    parts.forEach(([l, v]) => { tally.appendChild(document.createTextNode(l)); const b = document.createElement("b"); b.textContent = v; tally.appendChild(b); });
+
+    const table = document.createElement("table");
+    const head = document.createElement("tr");
+    ["#", "Question", "Type", "You", "Credited", "Time", "Result", ""].forEach((h) => { const th = document.createElement("th"); th.textContent = h; head.appendChild(th); });
+    const thead = document.createElement("thead"); thead.appendChild(head);
+    const tbody = document.createElement("tbody");
+    log.map((r, i) => [r, i]).reverse().forEach(([r, i]) => {
+      const tr = document.createElement("tr");
+      const cells = [String(i + 1), (r.q || "").slice(0, 80) + ((r.q || "").length > 80 ? "…" : ""), r.type || "—", "(" + r.chosen + ")", "(" + r.key + ")", fmt(r.secs || 0), r.ok ? "Right" : "Missed"];
+      cells.forEach((c, ci) => {
+        const td = document.createElement("td"); td.textContent = c;
+        if (ci === 1) td.className = "snip";
+        if (ci === 6) td.className = r.ok ? "res-ok" : "res-no";
+        tr.appendChild(td);
+      });
+      const td = document.createElement("td");
+      const b = document.createElement("button"); b.className = "btn small"; b.type = "button"; b.textContent = "Redrill";
+      b.onclick = () => load({ q: r.q, choices: r.choices, key: r.key, type: r.type });
+      td.appendChild(b); tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    table.append(thead, tbody);
+    box.replaceChildren(table);
+    $("clearLog").hidden = false;
+  }
+
+  let confirmClear = false;
+  $("clearLog").onclick = () => {
+    if (!confirmClear) { confirmClear = true; $("clearLog").textContent = "Click again to clear the log"; setTimeout(() => { confirmClear = false; $("clearLog").textContent = "Clear log"; }, 4000); return; }
+    confirmClear = false; $("clearLog").textContent = "Clear log";
+    log = []; saveLog(); renderLog();
+  };
+
+  renderLog();
+})();
+</script>
+
+</body>
+</html>
