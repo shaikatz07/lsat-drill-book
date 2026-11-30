@@ -25,8 +25,10 @@
   --wrong: #9e1f1f;
   --wrong-bg: #fbeeee;
   --note-bg: #f4f6f9;
-  --hl: #fbe774;
-  --hl-hover: #f3cf4a;
+  --hl-yellow: #fbe774;
+  --hl-green: #b9e4a4;
+  --hl-blue: #acd5f5;
+  --hl-pink: #f7bad1;
   --serif: Georgia, "Times New Roman", Times, serif;
   --sans: Verdana, Tahoma, Geneva, "DejaVu Sans", sans-serif;
   color-scheme: light;
@@ -73,14 +75,27 @@ textarea:focus, select:focus { outline: 2px solid var(--navy-2); outline-offset:
 .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock b { font-size: 14px; color: var(--ink); }
 .clock.over b { color: var(--wrong); }
-.tools { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: -4px 0 14px; }
-.tools .tip { font-family: var(--sans); font-size: 11px; color: var(--muted); }
-.swatch { display: inline-block; width: 11px; height: 11px; background: var(--hl); border: 1px solid #b99c16; vertical-align: -1px; margin-right: 6px; }
-.btn[aria-pressed="true"] { background: linear-gradient(#fff6bf, #f5df6a); border-color: #b99c16; font-weight: bold; }
-mark.hl { background: var(--hl); color: inherit; padding: 0; border-radius: 1px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: -4px 0 14px; padding: 6px 8px; background: var(--note-bg); border: 1px solid #dde1e7; }
+.tools .group { display: flex; gap: 5px; align-items: center; }
+.tools .lbl-sm { font-family: var(--sans); font-size: 11px; font-weight: bold; color: var(--muted); margin-right: 2px; }
+.tools .tip { font-family: var(--sans); font-size: 11px; color: var(--muted); flex: 1 1 220px; min-width: 0; }
+.color { width: 24px; height: 24px; padding: 0; border: 1px solid #8f98a5; border-radius: 3px; cursor: pointer; }
+.color[data-tool="yellow"] { background: var(--hl-yellow); }
+.color[data-tool="green"] { background: var(--hl-green); }
+.color[data-tool="blue"] { background: var(--hl-blue); }
+.color[data-tool="pink"] { background: var(--hl-pink); }
+.color[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.color:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+.btn.tool[aria-pressed="true"] { background: linear-gradient(#5a6577, #3b4453); color: #fff; border-color: #2c333f; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+mark.hl { background: var(--hl-yellow); color: inherit; padding: 0; border-radius: 1px; }
+mark.hl[data-c="green"] { background: var(--hl-green); }
+mark.hl[data-c="blue"] { background: var(--hl-blue); }
+mark.hl[data-c="pink"] { background: var(--hl-pink); }
 #drill.hl-on .stem, #drill.hl-on .ctext { cursor: text; }
-#drill.hl-on mark.hl { cursor: pointer; }
-#drill.hl-on mark.hl:hover { background: var(--hl-hover); }
+#drill.erasing .stem, #drill.erasing .ctext { cursor: crosshair; }
+#drill.erasing mark.hl { cursor: pointer; }
+#drill.erasing mark.hl:hover { text-decoration: line-through; text-decoration-color: var(--wrong); box-shadow: inset 0 0 0 1px var(--wrong); }
 .stem { font-size: 17px; line-height: 1.65; max-width: 66ch; }
 .stem p { margin: 0 0 12px; }
 .stem p.ask { font-weight: bold; }
@@ -172,10 +187,19 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
       <span class="qtype" id="qtype"></span>
       <span class="clock" id="clockBox"><b id="clock">0:00</b> &nbsp;target 1:25</span>
     </div>
-    <div class="tools">
-      <button class="btn small" id="hlBtn" type="button" aria-pressed="false"><span class="swatch" aria-hidden="true"></span><span id="hlLabel">Highlighter off</span></button>
-      <button class="btn small" id="hlClear" type="button">Clear highlights</button>
-      <span class="tip" id="hlTip">Turn the highlighter on, then drag across any text. Click a highlight to erase it.</span>
+    <div class="tools" role="toolbar" aria-label="Highlighter">
+      <div class="group">
+        <span class="lbl-sm">Highlight</span>
+        <button class="color" type="button" data-tool="yellow" aria-pressed="false" title="Yellow (1)"><span class="vh">Yellow</span></button>
+        <button class="color" type="button" data-tool="green" aria-pressed="false" title="Green (2)"><span class="vh">Green</span></button>
+        <button class="color" type="button" data-tool="blue" aria-pressed="false" title="Blue (3)"><span class="vh">Blue</span></button>
+        <button class="color" type="button" data-tool="pink" aria-pressed="false" title="Pink (4)"><span class="vh">Pink</span></button>
+      </div>
+      <div class="group">
+        <button class="btn small tool" type="button" data-tool="eraser" aria-pressed="false" title="Eraser (E)">Eraser</button>
+        <button class="btn small" id="hlClear" type="button">Clear all</button>
+      </div>
+      <span class="tip" id="hlTip">Pick a color, then drag across text to highlight it.</span>
     </div>
     <div class="stem" id="stem"></div>
     <ol class="choices" id="choices"></ol>
@@ -273,7 +297,7 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     cur = { q: item.q, choices: item.choices, key: item.key || null, type: item.type || "" };
     $("qnum").textContent = "Question " + (log.length + 1);
     renderStem(cur.q);
-    setHl(false);
+    setTool(null);
     renderChoices();
     resetAttempt();
     $("drill").hidden = false;
@@ -381,55 +405,76 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
   };
 
   // ---------- highlighter ----------
-  let hlOn = false;
+  // tool is null (off), a color name, or "eraser"
+  let tool = null;
+  let lastColor = "yellow";
   let suppressClick = false;
-  function setHl(on) {
-    hlOn = on;
-    $("hlBtn").setAttribute("aria-pressed", String(on));
-    $("hlLabel").textContent = on ? "Highlighter on" : "Highlighter off";
-    $("drill").classList.toggle("hl-on", on);
-    $("hlTip").textContent = on
-      ? "Drag across text to highlight it. Click a highlight to erase it. Turn the highlighter off to pick an answer."
-      : "Turn the highlighter on, then drag across any text. Click a highlight to erase it.";
+  const TIPS = {
+    off: "Pick a color, then drag across text to highlight it.",
+    color: "Drag across text to highlight it. Click the active color again, or press Esc, to go back to picking answers.",
+    eraser: "Click a highlight to erase it, or drag across text to erase every highlight it touches."
+  };
+  function setTool(t) {
+    tool = t;
+    if (t && t !== "eraser") lastColor = t;
+    document.querySelectorAll("#drill [data-tool]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tool === t)));
+    $("drill").classList.toggle("hl-on", !!t);
+    $("drill").classList.toggle("erasing", t === "eraser");
+    $("hlTip").textContent = !t ? TIPS.off : t === "eraser" ? TIPS.eraser : TIPS.color;
   }
-  $("hlBtn").onclick = () => setHl(!hlOn);
-  // h toggles the highlighter when you aren't typing
+  document.querySelectorAll("#drill [data-tool]").forEach((b) => {
+    b.onclick = () => setTool(tool === b.dataset.tool ? null : b.dataset.tool);
+  });
+  // Keys: 1-4 colors, E eraser, H last color on/off, Esc off
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "h" || e.metaKey || e.ctrlKey || e.altKey || $("drill").hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || $("drill").hidden) return;
     const t = e.target;
     if (t && (t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.tagName === "INPUT" && t.type !== "radio")) return;
-    setHl(!hlOn);
+    const k = e.key.toLowerCase();
+    const colors = { "1": "yellow", "2": "green", "3": "blue", "4": "pink" };
+    if (colors[k]) setTool(tool === colors[k] ? null : colors[k]);
+    else if (k === "e") setTool(tool === "eraser" ? null : "eraser");
+    else if (k === "h") setTool(tool && tool !== "eraser" ? null : lastColor);
+    else if (k === "escape" && tool) setTool(null);
   });
 
   function hlRoots() { return [$("stem"), ...document.querySelectorAll("#choices .ctext")]; }
 
-  function applyHighlight() {
+  // Applies the current tool to the dragged selection. Returns true if a selection was used.
+  function applyTool() {
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return false;
     const range = sel.getRangeAt(0);
     const jobs = [];
+    const touched = new Set();
     for (const root of hlRoots()) {
       if (!range.intersectsNode(root)) continue;
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let n;
       while ((n = w.nextNode())) {
-        if (!range.intersectsNode(n) || n.parentElement.closest("mark.hl")) continue;
+        if (!range.intersectsNode(n)) continue;
         const start = n === range.startContainer ? range.startOffset : 0;
         const end = n === range.endContainer ? range.endOffset : n.nodeValue.length;
-        if (end > start && n.nodeValue.slice(start, end).trim()) jobs.push([n, start, end]);
+        if (end <= start || !n.nodeValue.slice(start, end).trim()) continue;
+        const owner = n.parentElement.closest("mark.hl");
+        if (owner) touched.add(owner);
+        else jobs.push([n, start, end]);
       }
     }
     sel.removeAllRanges();
+    if (tool === "eraser") { touched.forEach(unwrap); return true; }
+    touched.forEach((m) => { m.dataset.c = tool; });
     jobs.forEach(([n, start, end]) => {
       let target = n;
       if (end < target.nodeValue.length) target.splitText(end);
       if (start > 0) target = target.splitText(start);
       const m = document.createElement("mark");
       m.className = "hl";
+      m.dataset.c = tool;
       target.parentNode.insertBefore(m, target);
       m.appendChild(target);
     });
-    return jobs.length > 0;
+    return true;
   }
 
   function unwrap(m) {
@@ -439,20 +484,21 @@ footer.wrap { padding-block: 14px 28px; font-family: var(--sans); font-size: 11p
     parent.normalize();
   }
 
-  $("drill").addEventListener("mouseup", () => {
-    if (!hlOn) return;
-    if (applyHighlight()) suppressClick = true;
+  $("drill").addEventListener("mouseup", (e) => {
+    if (!tool || e.target.closest(".tools")) return;
+    if (applyTool()) suppressClick = true;
   });
-  $("drill").addEventListener("touchend", () => {
-    if (!hlOn) return;
-    setTimeout(applyHighlight, 350);
+  $("drill").addEventListener("touchend", (e) => {
+    if (!tool || e.target.closest(".tools")) return;
+    setTimeout(applyTool, 350);
   });
   $("drill").addEventListener("click", (e) => {
-    if (!hlOn) return;
-    const inChoice = e.target.closest && e.target.closest("#choices label");
-    const mark = e.target.closest && e.target.closest("mark.hl");
+    if (!tool || e.target.closest(".tools")) return;
+    const inChoice = e.target.closest("#choices label");
+    const mark = e.target.closest("mark.hl");
     if (suppressClick) { suppressClick = false; if (inChoice) e.preventDefault(); return; }
-    if (mark) { e.preventDefault(); unwrap(mark); return; }
+    if (mark && tool === "eraser") { e.preventDefault(); unwrap(mark); return; }
+    if (mark) { e.preventDefault(); mark.dataset.c = tool; return; }
     if (inChoice) e.preventDefault();
   }, true);
 
